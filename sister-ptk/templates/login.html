@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Masuk — SISTER-PTK</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+  <style>
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: linear-gradient(145deg, #071930 0%, #0B2545 55%, #003B73 100%);
+    }
+    .login-shell {
+      width: 100%;
+      max-width: 980px;
+      background: #FFFFFF;
+      border-radius: 16px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 1.15fr;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      position: relative;
+    }
+    .login-shell::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 4px;
+      background: linear-gradient(90deg, #ED1C24 0%, #ED1C24 33.3%, #00529B 33.3%, #00529B 66.6%, #00A651 66.6%, #00A651 100%);
+    }
+    .login-brand-pane {
+      background: linear-gradient(165deg, #0B2545 0%, #003B73 100%);
+      color: #FFFFFF;
+      padding: 40px 36px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .login-form-pane {
+      padding: 36px 38px;
+    }
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .demo-btn {
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid #E2E8F0;
+      background: #F8FAFC;
+      cursor: pointer;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .demo-btn:hover {
+      border-color: #00529B;
+      background: #EBF4FC;
+    }
+    .demo-btn strong { display: block; font-size: 12.5px; color: #0F172A; }
+    .demo-btn span { font-size: 11px; color: #64748B; }
+    @media (max-width: 800px) {
+      .login-shell { grid-template-columns: 1fr; }
+      .login-brand-pane { padding: 28px 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="login-shell">
+    <div class="login-brand-pane">
+      <div>
+        <div style="display:flex;align-items:center;gap:12px;margin-bottom:26px;">
+          <div style="width:42px;height:42px;border-radius:10px;background:rgba(255,255,255,0.1);display:flex;align-items:center;justify-content:center;">
+            <svg width="26" height="26" viewBox="0 0 28 28" fill="none">
+              <path d="M4 21L10.5 7H15L8.5 21H4Z" fill="#ED1C24"/>
+              <path d="M11 21L17.5 7H22L15.5 21H11Z" fill="#00A1E4"/>
+              <path d="M18 21L21.8 13H25.5L21.7 21H18Z" fill="#00A651"/>
+            </svg>
+          </div>
+          <div>
+            <div style="font-size:20px;font-weight:800;letter-spacing:0.5px;">SISTER-PTK</div>
+            <div style="font-size:12px;color:#93C5FD;">PT Pertamina Trans Kontinental</div>
+          </div>
+        </div>
+
+        <h2 style="font-size:22px;line-height:1.3;margin:0 0 12px;font-weight:700;">
+          Sistem Informasi Inventaris &amp; Logistik Maritim Terintegrasi
+        </h2>
+        <p style="font-size:13.5px;color:#CBD5E1;margin:0 0 22px;">
+          Mengelola siklus pengadaan, verifikasi inbound, kartu stok berjalan, stock opname hitung buta, pemindaian QR, prediksi docking, dan valuasi persediaan FIFO/Rata-rata.
+        </p>
+
+        <div style="background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.14);border-radius:10px;padding:14px 16px;font-size:12.5px;color:#E2E8F0;">
+          <div style="font-weight:700;color:#FFFFFF;margin-bottom:4px;">Prinsip Integritas Saldo</div>
+          Pengadaan (PR/PO) tidak pernah mengubah saldo gudang. Stok hanya bertambah melalui verifikasi fisik di modul Inbound dan tercatat penuh pada Audit Trail.
+        </div>
+      </div>
+
+      <div style="margin-top:28px;font-size:12px;color:#94B8D7;display:flex;justify-content:space-between;">
+        <span>Area Pilot: Pelabuhan Tanjung Emas</span>
+        <span>SQLite · 7 Modul Proposal</span>
+      </div>
+    </div>
+
+    <div class="login-form-pane" data-tab-group>
+      <div class="tabs" style="margin-bottom:18px;">
+        <button class="tab-btn active" data-tab="tab-login">Masuk Akun</button>
+        <button class="tab-btn" data-tab="tab-reset">Reset Sandi</button>
+        <button class="tab-btn" data-tab="tab-activate">Aktivasi Akun</button>
+      </div>
+
+      <div id="tab-login" class="tab-panel active">
+        <form id="form-login">
+          <div class="form-group">
+            <label for="login-email">Email Korporat PTK</label>
+            <input id="login-email" type="email" class="form-control" required placeholder="nama@ptk-pertamina.co.id">
+          </div>
+          <div class="form-group">
+            <label for="login-password">Kata Sandi</label>
+            <input id="login-password" type="password" class="form-control" required placeholder="Masukkan kata sandi">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;padding:10px;">Masuk ke SISTER-PTK</button>
+        </form>
+
+        <div style="margin-top:22px;padding-top:16px;border-top:1px solid #E2E8F0;">
+          <div style="font-size:12px;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:0.4px;">
+            Akun Demo UAT (Klik untuk isi otomatis)
+          </div>
+          <div class="demo-grid">
+            <button type="button" class="demo-btn" data-demo-email="manajer.logistik@ptk-pertamina.co.id">
+              <strong>Manajer Logistik</strong><span>RBAC, Approve PR 2, Opname, ROP</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo-email="kepala.gudang@ptk-pertamina.co.id">
+              <strong>Kepala Gudang</strong><span>Approve PR 1, Stok, Opname</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo-email="staff.gudang@ptk-pertamina.co.id">
+              <strong>Staff Gudang</strong><span>PR, Inbound PO, Outbound, QR</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo-email="procurement@ptk-pertamina.co.id">
+              <strong>Procurement</strong><span>Pembanding Vendor, PO PDF</span>
+            </button>
+            <button type="button" class="demo-btn" data-demo-email="auditor@ptk-pertamina.co.id" style="grid-column:span 2;">
+              <strong>Direksi / Auditor (Read-Only)</strong><span>Dasbor Eksekutif, Audit Trail Before/After, 7 Laporan PDF/Excel</span>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div id="tab-reset" class="tab-panel">
+        <form id="form-reset-req">
+          <div class="form-group">
+            <label>Email Akun</label>
+            <input id="reset-email" type="email" class="form-control" required placeholder="staff.gudang@ptk-pertamina.co.id">
+          </div>
+          <button type="submit" class="btn btn-outline btn-sm">Kirim Token Reset</button>
+        </form>
+        <div id="reset-token-hint" class="info-banner" style="display:none;margin-top:12px;"></div>
+        <hr style="border:none;border-top:1px solid #E2E8F0;margin:16px 0;">
+        <form id="form-reset-confirm">
+          <div class="form-group">
+            <label>Token Reset</label>
+            <input id="reset-token" class="form-control mono" required placeholder="RST-XXXXXXXX">
+          </div>
+          <div class="form-group">
+            <label>Kata Sandi Baru (min. 8 karakter)</label>
+            <input id="reset-new-pw" type="password" class="form-control" required minlength="8">
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Simpan Kata Sandi Baru</button>
+        </form>
+      </div>
+
+      <div id="tab-activate" class="tab-panel">
+        <div class="info-banner">
+          Contoh akun pending UAT: <span class="mono">agus.baru@ptk-pertamina.co.id</span> dengan token <span class="mono">ACT-PTK-2026-AGUS</span>.
+        </div>
+        <form id="form-activate">
+          <div class="form-group">
+            <label>Email Pengguna</label>
+            <input id="act-email" type="email" class="form-control" required value="agus.baru@ptk-pertamina.co.id">
+          </div>
+          <div class="form-group">
+            <label>Token Aktivasi</label>
+            <input id="act-token" class="form-control mono" required value="ACT-PTK-2026-AGUS">
+          </div>
+          <button type="submit" class="btn btn-success" style="width:100%;">Aktifkan Akun Sekarang</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/auth_page.js"></script>
+</body>
+</html>

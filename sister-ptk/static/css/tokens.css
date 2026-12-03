@@ -1,0 +1,78 @@
+/* ==========================================================================
+   SISTER-PTK Design Tokens — Identitas Visual PT Pertamina Trans Kontinental
+   Dirancang untuk kenyamanan kerja operasional jangka panjang (high legibility)
+   ========================================================================== */
+:root {
+  /* Pertamina Brand Palette */
+  --ptm-navy: #0B2545;
+  --ptm-navy-hover: #133660;
+  --ptm-blue: #00529B;
+  --ptm-blue-soft: #EBF4FC;
+  --ptm-red: #ED1C24;
+  --ptm-red-soft: #FEF2F2;
+  --ptm-green: #00A651;
+  --ptm-green-soft: #ECFDF3;
+
+  /* Neutrals */
+  --bg-canvas: #F3F6FA;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F8FAFC;
+  --border-subtle: #E2E8F0;
+  --border-strong: #CBD5E1;
+
+  --text-primary: #0F172A;
+  --text-secondary: #475569;
+  --text-muted: #64748B;
+  --text-inverse: #F8FAFC;
+
+  /* Semantic Status */
+  --status-ok-bg: #ECFDF3;
+  --status-ok-fg: #027A48;
+  --status-warn-bg: #FFFAEB;
+  --status-warn-fg: #B54708;
+  --status-err-bg: #FEF3F2;
+  --status-err-fg: #B42318;
+  --status-info-bg: #EFF8FF;
+  --status-info-fg: #175CD3;
+
+  /* Typography */
+  --font-sans: "Inter", "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "Fira Code", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Radii & Shadows */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+  --shadow-xs: 0 1px 2px rgba(11, 37, 69, 0.05);
+  --shadow-sm: 0 2px 8px rgba(11, 37, 69, 0.06);
+  --shadow-md: 0 10px 28px rgba(11, 37, 69, 0.12);
+
+  /* Layout */
+  --sidebar-w: 258px;
+  --topbar-h: 62px;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--text-primary);
+  background: var(--bg-canvas);
+  -webkit-font-smoothing: antialiased;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+.num {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}

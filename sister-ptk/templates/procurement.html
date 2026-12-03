@@ -1,0 +1,142 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="info-banner">
+  <b>Aturan Integritas Stok:</b> Pembuatan PR, persetujuan berjenjang, maupun penerbitan PO di halaman ini <b>tidak pernah menambah saldo stok</b>. Saldo gudang hanya bertambah setelah barang diterima dan diverifikasi fisik pada modul <b>Stok Gudang &rarr; Inbound PO</b>.
+</div>
+
+<div data-tab-group>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-pr">PR Digital &amp; Persetujuan 2 Tingkat</button>
+    <button class="tab-btn" data-tab="tab-po">Purchase Order (PO PDF &amp; Email)</button>
+    <button class="tab-btn" data-tab="tab-vendors">Direktori &amp; Rating Vendor</button>
+  </div>
+
+  <div id="tab-pr" class="tab-panel active">
+    {% if 'procurement:create_pr' in user.permissions %}
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Buat Purchase Requisition (PR) Digital</h2>
+          <div class="card-subtitle">Diajukan ke Kepala Gudang (Tahap 1) lalu Manajer Logistik (Tahap 2)</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="form-pr">
+          <div class="form-grid">
+            <div class="form-group"><label>Gudang Tujuan</label><select id="pr-wh" class="form-control"></select></div>
+            <div class="form-group">
+              <label>Prioritas</label>
+              <select id="pr-priority" class="form-control">
+                <option value="NORMAL">Normal</option>
+                <option value="URGENT">Urgent (Di Bawah ROP)</option>
+                <option value="DOCKING">Persiapan Docking Kapal</option>
+              </select>
+            </div>
+            <div class="form-group"><label>Barang</label><select id="pr-item" class="form-control"></select></div>
+            <div class="form-group"><label>Kuantitas Diminta</label><input id="pr-qty" type="number" min="1" step="1" value="5" class="form-control" required></div>
+          </div>
+          <div class="form-group">
+            <label>Justifikasi / Keperluan Operasional</label>
+            <input id="pr-just" class="form-control" required placeholder="Contoh: Restock filter bahan bakar menjelang docking TB Patra Tunda 3201">
+          </div>
+          <button type="submit" class="btn btn-primary">Ajukan PR Digital</button>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Daftar PR &amp; Pembanding Vendor</h2></div>
+      <div class="card-body" id="pr-list-container"></div>
+    </div>
+  </div>
+
+  <div id="tab-po" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Daftar Purchase Order (PO)</h2></div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>No. PO</th><th>Ref. PR</th><th>Vendor</th><th>Target Kirim</th><th class="num">Total Nilai</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="po-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-vendors" class="tab-panel">
+    {% if 'procurement:manage_po' in user.permissions %}
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Registrasi Vendor Baru</h2></div>
+      <div class="card-body">
+        <form id="form-vendor" class="form-grid">
+          <div class="form-group"><label>Kode Vendor</label><input id="v-code" class="form-control mono" required placeholder="VND-005"></div>
+          <div class="form-group"><label>Nama Perusahaan</label><input id="v-name" class="form-control" required></div>
+          <div class="form-group"><label>Email Resmi</label><input id="v-email" type="email" class="form-control" required></div>
+          <div class="form-group"><label>Telepon</label><input id="v-phone" class="form-control" required></div>
+          <div class="form-group"><label>Alamat</label><input id="v-addr" class="form-control" required></div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <label style="display:flex;align-items:center;gap:8px;"><input id="v-ver" type="checkbox" checked> Email Terverifikasi</label>
+            <button type="submit" class="btn btn-primary">Tambah Vendor</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Performa &amp; Rating Vendor Otomatis</h2>
+          <div class="card-subtitle">Rating diperbarui otomatis saat verifikasi Inbound berdasarkan ketepatan waktu &amp; kesesuaian kuantitas</div>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Kode</th><th>Vendor</th><th>Email</th><th>Verifikasi</th><th class="num">On-Time</th><th class="num">Kualitas</th><th class="num">Rating</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="vendor-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Modal Tambah Penawaran Pembanding Vendor -->
+<div class="modal-backdrop" id="quote-modal">
+  <div class="modal-dialog" style="max-width:520px;">
+    <div class="modal-header">
+      <h3 class="card-title">Input Penawaran Pembanding Vendor</h3>
+      <button class="btn btn-ghost btn-sm" onclick="document.getElementById('quote-modal').classList.remove('open')">✕</button>
+    </div>
+    <form id="form-quote">
+      <div class="modal-body">
+        <input type="hidden" id="q-pr-id">
+        <div class="form-group"><label>Pilih Vendor</label><select id="q-vendor" class="form-control"></select></div>
+        <div class="form-grid">
+          <div class="form-group"><label>Total Harga Penawaran (Rp)</label><input id="q-price" type="number" class="form-control" required></div>
+          <div class="form-group"><label>Lead Time (Hari)</label><input id="q-lead" type="number" min="1" value="5" class="form-control" required></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group"><label>Garansi (Bulan)</label><input id="q-warranty" type="number" min="0" value="12" class="form-control"></div>
+          <div class="form-group"><label>Termin Pembayaran</label><input id="q-terms" class="form-control" value="NET 30"></div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-outline btn-sm" onclick="document.getElementById('quote-modal').classList.remove('open')">Batal</button>
+        <button type="submit" class="btn btn-primary btn-sm">Simpan Penawaran</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/procurement_page.js"></script>
+{% endblock %}

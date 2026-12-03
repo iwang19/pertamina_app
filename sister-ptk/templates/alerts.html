@@ -1,0 +1,96 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Prediksi Kebutuhan (Moving Average + Faktor Penyesuaian Docking)</h2>
+      <div class="card-subtitle">Menghitung rata-rata pemakaian bulanan historis dikalikan eskalasi jadwal docking kapal PTK</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <label style="font-size:12.5px;font-weight:600;">Periode MA:</label>
+      <select id="ma-window" class="form-control" style="width:auto;">
+        <option value="3" selected>3 Bulan</option>
+        <option value="4">4 Bulan</option>
+        <option value="6">6 Bulan</option>
+      </select>
+      <label style="font-size:12.5px;font-weight:600;">Faktor Docking:</label>
+      <select id="dock-factor" class="form-control" style="width:auto;">
+        <option value="">Otomatis (Sesuai Jadwal Docking)</option>
+        <option value="1.0">1.00x (Operasi Normal)</option>
+        <option value="1.35">1.35x (Docking Ringan)</option>
+        <option value="1.60">1.60x (Annual Docking)</option>
+        <option value="2.00">2.00x (Overhaul Besar)</option>
+      </select>
+    </div>
+  </div>
+  <div class="card-body" style="padding:0;">
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>SKU</th><th>Nama Barang</th><th class="num">Stok</th><th class="num">ROP</th>
+            <th class="num">MA/Bln</th><th class="num">Faktor</th><th class="num">Proyeksi/Bln</th>
+            <th class="num">Habis (Hari)</th><th class="num">Saran Order</th><th>Status</th><th>Atur ROP</th>
+          </tr>
+        </thead>
+        <tbody id="forecast-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Notifikasi Dasbor &amp; Peringatan ROP</h2>
+        <div class="card-subtitle">Peringatan aktif di sistem saat saldo menyentuh ROP</div>
+      </div>
+    </div>
+    <div class="card-body" id="notif-list"></div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Log Pengiriman Email Otomatis</h2>
+        <div class="card-subtitle">Catatan email peringatan ROP, PO terverifikasi, aktivasi, dan reset sandi</div>
+      </div>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead><tr><th>Waktu</th><th>Kategori</th><th>Penerima</th><th>Subjek</th></tr></thead>
+          <tbody id="email-outbox-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header"><h2 class="card-title">Jadwal Docking Kapal PTK (Area Tanjung Emas)</h2></div>
+  <div class="card-body">
+    <div class="table-wrap" style="margin-bottom:14px;">
+      <table class="data-table">
+        <thead><tr><th>Kode Kapal</th><th>Nama Kapal</th><th>Mulai</th><th>Selesai</th><th class="num">Faktor Kebutuhan</th><th>Keterangan</th></tr></thead>
+        <tbody id="docking-tbody"></tbody>
+      </table>
+    </div>
+    {% if 'alerts:manage' in user.permissions %}
+    <form id="form-docking" class="form-grid" style="padding-top:12px;border-top:1px solid var(--border-subtle);">
+      <div class="form-group"><label>Kode Kapal</label><input id="dk-code" class="form-control mono" required placeholder="AHTS-09"></div>
+      <div class="form-group"><label>Nama Kapal</label><input id="dk-name" class="form-control" required placeholder="AHTS Transko Yudhistira"></div>
+      <div class="form-group"><label>Tanggal Mulai</label><input id="dk-start" type="date" class="form-control" required></div>
+      <div class="form-group"><label>Tanggal Selesai</label><input id="dk-end" type="date" class="form-control" required></div>
+      <div class="form-group"><label>Faktor Pengali</label><input id="dk-mult" type="number" step="0.05" min="1" max="3" value="1.50" class="form-control" required></div>
+      <div class="form-group" style="justify-content:flex-end;"><button type="submit" class="btn btn-primary">Tambah Jadwal Docking</button></div>
+    </form>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/alerts_page.js"></script>
+{% endblock %}

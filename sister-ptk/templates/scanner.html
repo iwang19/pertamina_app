@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="grid-2 no-print">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Pemindaian Kamera PWA</h2>
+        <div class="card-subtitle">Gunakan kamera perangkat untuk memindai QR barang (<span class="mono">SKU:</span>), rak (<span class="mono">RACK:</span>), atau nomor seri (<span class="mono">SER:</span>)</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div style="background:#0B2545;border-radius:10px;overflow:hidden;position:relative;min-height:220px;display:flex;align-items:center;justify-content:center;color:#94B8D7;">
+        <video id="qr-video" autoplay playsinline style="width:100%;max-height:260px;object-fit:cover;display:none;"></video>
+        <div id="qr-camera-placeholder" style="text-align:center;padding:24px;">
+          <div style="font-size:14px;font-weight:600;color:#fff;margin-bottom:6px;">Kamera Belum Aktif</div>
+          <div style="font-size:12px;">Klik tombol di bawah untuk menyalakan kamera PWA, atau gunakan Pencarian SKU di sebelah kanan bila kamera tidak tersedia.</div>
+        </div>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:12px;flex-wrap:wrap;">
+        <button id="btn-start-cam" class="btn btn-primary btn-sm">Aktifkan Kamera PWA</button>
+        <button id="btn-stop-cam" class="btn btn-outline btn-sm" disabled>Matikan Kamera</button>
+        <button id="btn-sim-scan" class="btn btn-outline btn-sm">Simulasi Scan QR (Demo)</button>
+      </div>
+      <div id="cam-status" style="font-size:12px;color:var(--text-muted);margin-top:8px;"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Pencarian SKU / Kode Rak / Nomor Seri</h2>
+        <div class="card-subtitle">Alternatif cepat bila kamera tidak tersedia di lapangan</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <form id="form-scan-lookup" style="display:flex;gap:8px;margin-bottom:14px;">
+        <input id="scan-query" class="form-control mono" required placeholder="Ketik SKU:PTK-OIL-001, RACK:TEM-A1-01, atau SER:PMP-2026-003">
+        <button type="submit" class="btn btn-primary">Cari</button>
+      </form>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px;">
+        <button type="button" class="btn btn-outline btn-sm" data-quick-scan="SKU:PTK-OIL-001">SKU:PTK-OIL-001</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-scan="RACK:TEM-A1-01">RACK:TEM-A1-01</button>
+        <button type="button" class="btn btn-outline btn-sm" data-quick-scan="SER:PMP-2026-003">SER:PMP-2026-003</button>
+      </div>
+      <div id="scan-result-box" style="min-height:130px;border:1px solid var(--border-subtle);border-radius:8px;padding:14px;background:var(--bg-subtle);">
+        <div style="color:var(--text-muted);font-size:13px;">Hasil pemindaian atau pencarian SKU akan tampil lengkap di sini beserta lokasi rak dan status unit.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card">
+  <div class="card-header no-print">
+    <div>
+      <h2 class="card-title">Cetak Label QR Unik (Barang, Rak &amp; Nomor Seri)</h2>
+      <div class="card-subtitle">QR dihasilkan secara lokal dan siap cetak ke printer label / A4</div>
+    </div>
+    <div style="display:flex;gap:8px;align-items:center;">
+      <select id="label-type-filter" class="form-control" style="width:auto;">
+        <option value="items">Label Barang (SKU)</option>
+        <option value="racks">Label Lokasi Rak</option>
+        <option value="serials">Label Unit Nomor Seri</option>
+      </select>
+      <button onclick="window.print()" class="btn btn-primary btn-sm">Cetak Label Sekarang</button>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="label-grid" id="qr-labels-grid"></div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/scanner_page.js"></script>
+{% endblock %}

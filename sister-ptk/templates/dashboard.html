@@ -1,0 +1,111 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card" style="padding:14px 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+  <div>
+    <div style="font-size:15px;font-weight:700;">Ringkasan Eksekutif — Area Pilot Pelabuhan Tanjung Emas</div>
+    <div style="font-size:12.5px;color:var(--text-muted);">Pantau valuasi persediaan, peringatan ROP, status pengadaan, dan pergerakan stok secara real-time.</div>
+  </div>
+  <div style="display:flex;align-items:center;gap:8px;">
+    <span style="font-size:12.5px;font-weight:600;color:var(--text-secondary);">Metode Valuasi:</span>
+    <select id="dash-method" class="form-control" style="padding:6px 10px;font-size:13px;">
+      <option value="FIFO">FIFO (First-In First-Out)</option>
+      <option value="AVERAGE">Rata-rata Tertimbang (Average)</option>
+    </select>
+  </div>
+</div>
+
+<div class="kpi-grid" id="dash-kpis">
+  <div class="kpi-card">
+    <div class="kpi-label">Total Nilai Persediaan</div>
+    <div class="kpi-value" id="kpi-val">-</div>
+    <div class="kpi-sub" id="kpi-val-sub">Memuat valuasi...</div>
+  </div>
+  <div class="kpi-card accent-red">
+    <div class="kpi-label">Barang Di Bawah ROP</div>
+    <div class="kpi-value" id="kpi-rop">-</div>
+    <div class="kpi-sub"><a href="/alerts" style="color:var(--ptm-blue);text-decoration:none;font-weight:600;">Lihat Peringatan &amp; Docking &rarr;</a></div>
+  </div>
+  <div class="kpi-card accent-amber">
+    <div class="kpi-label">PR Menunggu / PO Terbuka</div>
+    <div class="kpi-value" id="kpi-proc">-</div>
+    <div class="kpi-sub"><a href="/procurement" style="color:var(--ptm-blue);text-decoration:none;font-weight:600;">Kelola Pengadaan &rarr;</a></div>
+  </div>
+  <div class="kpi-card accent-green">
+    <div class="kpi-label">Mutasi In Transit / Opname</div>
+    <div class="kpi-value" id="kpi-ops">-</div>
+    <div class="kpi-sub"><a href="/inventory" style="color:var(--ptm-blue);text-decoration:none;font-weight:600;">Pantau Gudang &rarr;</a></div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Tren Pergerakan Stok Bulanan</h2>
+        <div class="card-subtitle">Perbandingan volume Inbound terverifikasi vs Outbound operasional</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="chart-monthly"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Komposisi Nilai Persediaan per Kategori</h2>
+        <div class="card-subtitle" id="cat-subtitle">Berdasarkan metode valuasi terpilih</div>
+      </div>
+    </div>
+    <div class="card-body">
+      <div id="chart-category"></div>
+    </div>
+  </div>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Item Di Bawah Reorder Point (ROP)</h2>
+        <div class="card-subtitle">Memerlukan pengadaan segera sebelum jadwal docking</div>
+      </div>
+      <a href="/procurement" class="btn btn-outline btn-sm">Buat PR</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>SKU</th><th>Nama Barang</th><th class="num">Stok</th><th class="num">ROP</th><th>Status</th></tr>
+          </thead>
+          <tbody id="dash-rop-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="card-header">
+      <div>
+        <h2 class="card-title">Mutasi &amp; Kartu Stok Terbaru</h2>
+        <div class="card-subtitle">Log perubahan saldo berjalan yang tercatat otomatis</div>
+      </div>
+      <a href="/inventory" class="btn btn-outline btn-sm">Kartu Stok</a>
+    </div>
+    <div class="card-body" style="padding:0;">
+      <div class="table-wrap">
+        <table class="data-table">
+          <thead>
+            <tr><th>No. Transaksi</th><th>Tipe</th><th>SKU</th><th class="num">Masuk/Keluar</th><th class="num">Saldo</th></tr>
+          </thead>
+          <tbody id="dash-ledger-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/dashboard_page.js"></script>
+{% endblock %}

@@ -1,0 +1,174 @@
+{% extends "base.html" %}
+{% block content %}
+<div data-tab-group>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-stock">Saldo &amp; Lokasi Rak</button>
+    <button class="tab-btn" data-tab="tab-inbound">Inbound Berdasarkan PO</button>
+    <button class="tab-btn" data-tab="tab-outbound">Outbound Kapal / Proyek</button>
+    <button class="tab-btn" data-tab="tab-transfer">Mutasi (In Transit &rarr; Received)</button>
+    <button class="tab-btn" data-tab="tab-card">Kartu Stok Berjalan</button>
+    <button class="tab-btn" data-tab="tab-serial">Pelacakan Nomor Seri</button>
+  </div>
+
+  <!-- Tab 1: Saldo & Lokasi -->
+  <div id="tab-stock" class="tab-panel active">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Saldo Stok per Gudang, Blok &amp; Rak</h2>
+          <div class="card-subtitle">Distribusi inventaris maritim PTK — Area Pilot Tanjung Emas &amp; Cabang</div>
+        </div>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>SKU</th><th>Nama Barang</th><th>Gudang</th><th>Rak</th><th class="num">Saldo</th><th>Satuan</th><th>Tipe</th></tr>
+            </thead>
+            <tbody id="inv-balances-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Master Hirarki Gudang, Blok &amp; Rak</h2></div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Gudang</th><th>Blok</th><th>Kode Rak</th><th>Label Rak</th><th class="num">Terisi / Kapasitas</th><th>QR Payload</th></tr>
+            </thead>
+            <tbody id="inv-racks-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 2: Inbound PO -->
+  <div id="tab-inbound" class="tab-panel">
+    <div class="info-banner">
+      <b>Verifikasi Fisik Inbound:</b> Hanya verifikasi di tab ini yang menambah saldo stok dari PO dan memperbarui skor rating vendor secara otomatis.
+    </div>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">PO Siap Diverifikasi Inbound (Status SENT / PARTIAL)</h2></div>
+      <div class="card-body" id="inbound-po-container"></div>
+    </div>
+  </div>
+
+  <!-- Tab 3: Outbound -->
+  <div id="tab-outbound" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Pengeluaran Barang (Outbound) ke Kapal atau Proyek</h2>
+          <div class="card-subtitle">Stok berkurang secara FIFO dan langsung memicu peringatan ROP jika menyentuh batas</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="form-outbound">
+          <div class="form-grid">
+            <div class="form-group"><label>Pilih Stok Barang &amp; Rak Asal</label><select id="out-balance" class="form-control" required></select></div>
+            <div class="form-group"><label>Kuantitas Keluar</label><input id="out-qty" type="number" min="1" step="1" value="1" class="form-control" required></div>
+            <div class="form-group">
+              <label>Jenis Tujuan</label>
+              <select id="out-target-type" class="form-control">
+                <option value="VESSEL">Nomor Lambung Kapal PTK</option>
+                <option value="PROJECT">ID Proyek / Docking</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label>Nomor Lambung Kapal / ID Proyek</label>
+              <input id="out-target-code" class="form-control" required placeholder="Contoh: TB Patra Tunda 3201 atau PRJ-DOCK-2026-01">
+            </div>
+          </div>
+          <div class="form-group" id="out-serial-group" style="display:none;">
+            <label>Pilih Nomor Seri Tersedia (pisahkan koma untuk > 1 unit)</label>
+            <input id="out-serials" class="form-control mono" placeholder="Contoh: PMP-2026-003">
+            <div id="out-serial-hint" style="font-size:12px;color:var(--text-muted);margin-top:4px;"></div>
+          </div>
+          <div class="form-group"><label>Catatan</label><input id="out-notes" class="form-control" placeholder="Keperluan perawatan rutin / docking"></div>
+          <button type="submit" class="btn btn-primary">Catat Outbound &amp; Potong Saldo</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 4: Mutasi -->
+  <div id="tab-transfer" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Buat Mutasi Antar-Gudang / Antar-Rak</h2></div>
+      <div class="card-body">
+        <form id="form-transfer">
+          <div class="form-grid">
+            <div class="form-group"><label>Barang &amp; Rak Asal</label><select id="tr-from" class="form-control" required></select></div>
+            <div class="form-group"><label>Rak Tujuan</label><select id="tr-to-rack" class="form-control" required></select></div>
+            <div class="form-group"><label>Kuantitas Mutasi</label><input id="tr-qty" type="number" min="1" value="2" class="form-control" required></div>
+            <div class="form-group"><label>Catatan Pengiriman</label><input id="tr-notes" class="form-control" placeholder="Kirim staging ke Dermaga Nusantara II"></div>
+          </div>
+          <button type="submit" class="btn btn-primary">Kirim Mutasi (Status In Transit)</button>
+        </form>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Daftar Mutasi (In Transit &amp; Received)</h2></div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>No. Mutasi</th><th>Barang</th><th>Asal</th><th>Tujuan</th><th class="num">Qty</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="inv-transfers-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 5: Kartu Stok -->
+  <div id="tab-card" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Kartu Stok (Stock Ledger) dengan Saldo Berjalan</h2>
+          <div class="card-subtitle">Riwayat transaksi masuk, keluar, mutasi, dan penyesuaian opname</div>
+        </div>
+        <select id="card-item-filter" class="form-control" style="width:auto;"></select>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Waktu</th><th>No. Trx</th><th>Tipe</th><th>SKU</th><th>Rak</th><th class="num">Masuk</th><th class="num">Keluar</th><th class="num">Saldo</th><th>Ref / Tujuan</th></tr>
+            </thead>
+            <tbody id="inv-card-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tab 6: Serial Tracking -->
+  <div id="tab-serial" class="tab-panel">
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Pelacakan Unit Bernomor Seri</h2></div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Nomor Seri</th><th>SKU</th><th>Nama Barang</th><th>Status</th><th>Lokasi Rak</th><th>Asal PO</th><th>Tujuan Kapal / Proyek</th></tr>
+            </thead>
+            <tbody id="inv-serial-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/inventory_page.js"></script>
+{% endblock %}

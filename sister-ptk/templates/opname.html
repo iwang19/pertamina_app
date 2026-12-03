@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="warn-banner">
+  <b>Mekanisme Stock Opname Terkontrol:</b> Saat jadwal opname dibuka, transaksi pada gudang/blok cakupan otomatis <b>dibekukan (freeze)</b> hingga batas waktu. Selama fase hitung buta (<i>blind count</i>), saldo sistem disembunyikan dari layar pencacah. Penyesuaian saldo hanya dieksekusi setelah <b>alasan tertulis</b> diisi dan disetujui oleh <b>Manajer Logistik</b>.
+</div>
+
+{% if 'opname:execute' in user.permissions %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Buat Jadwal &amp; Cakupan Stock Opname</h2>
+      <div class="card-subtitle">Membuka sesi hitung buta sekaligus mengaktifkan pembekuan transaksi dengan batas waktu</div>
+    </div>
+  </div>
+  <div class="card-body">
+    <form id="form-opname" class="form-grid">
+      <div class="form-group"><label>Gudang</label><select id="op-wh" class="form-control" required></select></div>
+      <div class="form-group"><label>Cakupan Blok</label><select id="op-block" class="form-control"></select></div>
+      <div class="form-group"><label>Tanggal Jadwal</label><input id="op-date" type="date" class="form-control" required></div>
+      <div class="form-group"><label>Batas Waktu Freeze (Jam)</label><input id="op-freeze" type="number" min="1" max="72" value="4" class="form-control" required></div>
+      <div class="form-group"><label>Catatan Opname</label><input id="op-notes" class="form-control" placeholder="Opname rutin bulanan Blok A"></div>
+      <div class="form-group" style="justify-content:flex-end;">
+        <button type="submit" class="btn btn-primary">Mulai Stock Opname &amp; Freeze</button>
+      </div>
+    </form>
+  </div>
+</div>
+{% endif %}
+
+<div id="opname-list-container"></div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/opname_page.js"></script>
+{% endblock %}

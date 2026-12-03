@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#00529B">
+  <title>{{ page_title }} — {{ app_name }}</title>
+  <link rel="manifest" href="/manifest.json">
+  <link rel="stylesheet" href="/static/css/tokens.css">
+  <link rel="stylesheet" href="/static/css/layout.css">
+  <link rel="stylesheet" href="/static/css/components.css">
+</head>
+<body>
+  <div class="ptm-ribbon"></div>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 28 28" fill="none">
+            <path d="M4 21L10.5 7H15L8.5 21H4Z" fill="#ED1C24"/>
+            <path d="M11 21L17.5 7H22L15.5 21H11Z" fill="#00A1E4"/>
+            <path d="M18 21L21.8 13H25.5L21.7 21H18Z" fill="#00A651"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">SISTER-PTK</div>
+          <div class="brand-sub">Pertamina Trans Kontinental</div>
+        </div>
+      </div>
+
+      <nav class="sidebar-nav">
+        <div class="nav-section-label">Ringkasan</div>
+        <a href="/" class="nav-item {% if active_nav == 'dashboard' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+          Dasbor Eksekutif
+        </a>
+
+        <div class="nav-section-label">Operasional Logistik</div>
+        <a href="/procurement" class="nav-item {% if active_nav == 'procurement' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
+          Pengadaan &amp; Vendor
+        </a>
+        <a href="/inventory" class="nav-item {% if active_nav == 'inventory' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><polyline points="3.27 6.96 12 12.01 20.73 6.96"/><line x1="12" y1="22.08" x2="12" y2="12"/></svg>
+          Stok Gudang
+        </a>
+        <a href="/opname" class="nav-item {% if active_nav == 'opname' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+          Stock Opname
+        </a>
+        <a href="/scanner" class="nav-item {% if active_nav == 'scanner' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="6" height="6"/><rect x="15" y="3" width="6" height="6"/><rect x="3" y="15" width="6" height="6"/><path d="M15 15h6v6h-6z"/></svg>
+          Pemindaian QR &amp; Label
+        </a>
+
+        <div class="nav-section-label">Analitik &amp; Tata Kelola</div>
+        <a href="/alerts" class="nav-item {% if active_nav == 'alerts' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+          Peringatan ROP &amp; Docking
+          <span class="nav-badge" id="nav-alert-badge" style="display:none;">0</span>
+        </a>
+        <a href="/reports" class="nav-item {% if active_nav == 'reports' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Laporan &amp; Ekspor
+        </a>
+        {% if 'users:view' in user.permissions or 'audit:view' in user.permissions %}
+        <a href="/users" class="nav-item {% if active_nav == 'users' %}active{% endif %}">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Pengguna, RBAC &amp; Audit
+        </a>
+        {% endif %}
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-chip">
+          <div class="user-avatar">{{ user.full_name[:2].upper() }}</div>
+          <div class="user-meta">
+            <div class="user-name">{{ user.full_name }}</div>
+            <div class="user-role">{{ user.role_name }}</div>
+          </div>
+        </div>
+        <button id="btn-logout" class="btn btn-outline btn-sm" style="width:100%;background:rgba(255,255,255,0.08);color:#fff;border-color:rgba(255,255,255,0.2);">
+          Keluar / Ganti Peran
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Menu">☰</button>
+          <h1 class="topbar-title">{{ page_title }}</h1>
+          <span class="pilot-pill">
+            <span class="pilot-dot"></span>
+            Area Pilot: Tanjung Emas
+          </span>
+        </div>
+        <div class="topbar-actions">
+          <a href="/scanner" class="btn btn-outline btn-sm">Scan QR</a>
+          <button id="btn-open-uat" class="btn btn-primary btn-sm">8 Skenario UAT</button>
+        </div>
+      </header>
+
+      <main class="page-content">
+        {% block content %}{% endblock %}
+      </main>
+    </div>
+  </div>
+
+  <!-- Modal 8 Skenario UAT -->
+  <div class="modal-backdrop" id="uat-modal">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <h3 class="card-title">8 Skenario UAT — Area Pilot Tanjung Emas</h3>
+          <div class="card-subtitle">Panduan uji lintas peran dengan akun demo (sandi: <span class="mono">Pertamina2026!</span>)</div>
+        </div>
+        <button class="btn btn-ghost btn-sm" data-close-modal>✕</button>
+      </div>
+      <div class="modal-body" style="font-size:13px;line-height:1.55;">
+        <ol style="padding-left:18px;margin:0;display:flex;flex-direction:column;gap:9px;">
+          <li><b>UAT-01 RBAC &amp; Audit Trail:</b> Login sebagai <i>Manajer Logistik</i>, buka menu <b>Pengguna, RBAC &amp; Audit</b>, ubah satu izin pada matriks peran atau aktifkan akun pending, lalu periksa nilai sebelum/sesudah di tab <b>Audit Trail</b> (juga bisa diperiksa oleh <i>Direksi/Auditor</i>).</li>
+          <li><b>UAT-02 Alur PR 2 Tingkat &amp; Aturan Saldo:</b> Login sebagai <i>Staff Gudang</i> &rarr; buat PR baru &rarr; setujui Tahap 1 sebagai <i>Kepala Gudang</i> &rarr; setujui Tahap 2 sebagai <i>Manajer Logistik</i>. Pastikan saldo stok di <b>Stok Gudang</b> tidak berubah.</li>
+          <li><b>UAT-03 Pembanding Vendor, PO PDF &amp; Email Terverifikasi:</b> Login sebagai <i>Procurement</i> &rarr; tambah penawaran pembanding vendor pada PR disetujui &rarr; terbitkan PO &rarr; unduh <b>PO PDF</b> &rarr; kirim ke email vendor terverifikasi (vendor belum terverifikasi otomatis ditolak).</li>
+          <li><b>UAT-04 Verifikasi Inbound PO &amp; Rating Vendor Otomatis:</b> Login sebagai <i>Staff Gudang</i> &rarr; buka <b>Stok Gudang &rarr; Inbound PO</b> &rarr; verifikasi fisik PO berstatus SENT &rarr; saldo stok bertambah, kartu stok tercatat, dan rating vendor terhitung ulang.</li>
+          <li><b>UAT-05 Outbound Kapal/Proyek &amp; Pelacakan Nomor Seri:</b> Pada <b>Stok Gudang &rarr; Outbound</b>, keluarkan barang bernomor seri (mis. <span class="mono">PTK-PMP-003</span>) ke nomor lambung kapal (mis. <span class="mono">TB Patra Tunda 3201</span>) atau ID proyek, lalu cek tab <b>Pelacakan Nomor Seri</b>.</li>
+          <li><b>UAT-06 Mutasi In Transit &rarr; Received:</b> Buat mutasi dari <b>GD-TEM-01</b> ke <b>GD-TEM-02</b> (status menjadi <i>In Transit</i>), lalu konfirmasi <b>Terima Mutasi (Received)</b> untuk menambah saldo gudang tujuan.</li>
+          <li><b>UAT-07 Stock Opname (Freeze, Hitung Buta &amp; Persetujuan Selisih):</b> Buka <b>Stock Opname</b> sebagai <i>Kepala Gudang</i>, buat jadwal dengan freeze transaksi &rarr; coba transaksi di gudang beku (otomatis ditolak) &rarr; isi hitung buta (saldo sistem disembunyikan) &rarr; selesaikan &rarr; login <i>Manajer Logistik</i> untuk menyetujui selisih dengan alasan tertulis.</li>
+          <li><b>UAT-08 Pemindaian QR, Prediksi Docking &amp; Laporan FIFO/Average:</b> Uji pencarian SKU/QR &amp; cetak label di <b>Pemindaian QR</b>, ubah faktor docking di <b>Peringatan ROP &amp; Docking</b>, lalu bandingkan valuasi <b>FIFO vs Rata-rata</b> dan unduh ekspor <b>PDF &amp; Excel</b> di <b>Laporan &amp; Ekspor</b>.</li>
+        </ol>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary btn-sm" data-close-modal>Tutup Panduan</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    window.CURRENT_USER = {{ user | tojson }};
+  </script>
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/charts.js"></script>
+  <script src="/static/js/app.js"></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

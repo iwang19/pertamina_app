@@ -1,0 +1,10 @@
+{
+  "name": "SISTER-PTK — Logistik Maritim Pertamina",
+  "short_name": "SISTER-PTK",
+  "description": "Sistem Informasi Inventaris & Logistik Maritim PT Pertamina Trans Kontinental (Area Pilot Tanjung Emas)",
+  "start_url": "/scanner",
+  "display": "standalone",
+  "background_color": "#0B2545",
+  "theme_color": "#00529B",
+  "icons": []
+}

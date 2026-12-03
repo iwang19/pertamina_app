@@ -1,0 +1,105 @@
+{% extends "base.html" %}
+{% block content %}
+<div data-tab-group>
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-users">Daftar Pengguna &amp; Aktivasi</button>
+    <button class="tab-btn" data-tab="tab-rbac">Matriks Izin RBAC</button>
+    <button class="tab-btn" data-tab="tab-audit">Audit Trail (Sebelum &amp; Sesudah)</button>
+  </div>
+
+  <div id="tab-users" class="tab-panel active">
+    {% if 'users:manage' in user.permissions %}
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Tambah Akun Pengguna Baru</h2>
+          <div class="card-subtitle">Akun baru dapat langsung diaktifkan atau memerlukan token aktivasi mandiri</div>
+        </div>
+      </div>
+      <div class="card-body">
+        <form id="form-new-user" class="form-grid">
+          <div class="form-group"><label>NIP / ID Pegawai</label><input id="u-emp" class="form-control mono" required placeholder="PTK-009"></div>
+          <div class="form-group"><label>Nama Lengkap</label><input id="u-name" class="form-control" required placeholder="Nama Pegawai"></div>
+          <div class="form-group"><label>Email Korporat</label><input id="u-email" type="email" class="form-control" required placeholder="nama@ptk-pertamina.co.id"></div>
+          <div class="form-group"><label>Kata Sandi Awal</label><input id="u-pw" type="password" class="form-control" required value="Pertamina2026!"></div>
+          <div class="form-group"><label>Peran (Role)</label><select id="u-role" class="form-control"></select></div>
+          <div class="form-group"><label>Unit Kerja</label><input id="u-unit" class="form-control" value="Gudang Utama Tanjung Emas"></div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+              <input id="u-active" type="checkbox"> Langsung Aktifkan (tanpa token)
+            </label>
+            <button type="submit" class="btn btn-primary">Simpan Pengguna</button>
+          </div>
+        </form>
+      </div>
+    </div>
+    {% endif %}
+
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Direktori Pengguna SISTER-PTK</h2></div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>NIP</th><th>Nama</th><th>Email</th><th>Peran</th><th>Unit Kerja</th><th>Status</th><th>Aksi</th></tr>
+            </thead>
+            <tbody id="users-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-rbac" class="tab-panel">
+    <div class="info-banner">
+      Matriks izin ini bersifat dinamis. Perubahan yang disimpan oleh <b>Manajer Logistik</b> langsung berlaku pada API dan tercatat otomatis di <b>Audit Trail</b> dengan nilai sebelum &amp; sesudah.
+    </div>
+    <div class="card">
+      <div class="card-header"><h2 class="card-title">Matriks Hak Akses per Peran</h2></div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table" id="rbac-table">
+            <thead id="rbac-thead"></thead>
+            <tbody id="rbac-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="tab-audit" class="tab-panel">
+    <div class="card">
+      <div class="card-header">
+        <div>
+          <h2 class="card-title">Jejak Audit (Audit Trail)</h2>
+          <div class="card-subtitle">Rekaman permanen setiap perubahan data dengan perbandingan nilai sebelum dan sesudah</div>
+        </div>
+        <select id="audit-filter" class="form-control" style="width:auto;">
+          <option value="ALL">Semua Modul</option>
+          <option value="AUTH">AUTH</option>
+          <option value="USERS">USERS</option>
+          <option value="RBAC">RBAC</option>
+          <option value="PENGADAAN">PENGADAAN</option>
+          <option value="STOK">STOK</option>
+          <option value="OPNAME">OPNAME</option>
+          <option value="PREDIKSI">PREDIKSI</option>
+        </select>
+      </div>
+      <div class="card-body" style="padding:0;">
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr><th>Waktu</th><th>Pengguna</th><th>Modul / Aksi</th><th>Entitas</th><th>Ringkasan</th><th>Sebelum &rarr; Sesudah</th></tr>
+            </thead>
+            <tbody id="audit-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/users_page.js"></script>
+{% endblock %}

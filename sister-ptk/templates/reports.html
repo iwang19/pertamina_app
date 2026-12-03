@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+{% block content %}
+<div class="card">
+  <div class="card-header">
+    <div>
+      <h2 class="card-title">Pusat Laporan Eksekutif &amp; Valuasi Persediaan</h2>
+      <div class="card-subtitle">Pilih jenis laporan dan metode valuasi (FIFO atau Rata-rata), lalu unduh langsung ke PDF atau Excel (.xlsx)</div>
+    </div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+      <select id="rep-type" class="form-control" style="width:auto;">
+        <option value="kartu_stok">1. Laporan Kartu Stok</option>
+        <option value="dead_stock">2. Laporan Dead Stock (&ge; 90 Hari)</option>
+        <option value="fast_moving">3. Laporan Fast Moving</option>
+        <option value="perputaran">4. Laporan Perputaran Persediaan (Turnover)</option>
+        <option value="mutasi">5. Laporan Mutasi Antar-Gudang</option>
+        <option value="opname">6. Laporan Stock Opname &amp; Selisih</option>
+        <option value="pengadaan">7. Laporan Pengadaan &amp; Vendor</option>
+      </select>
+      <select id="rep-method" class="form-control" style="width:auto;">
+        <option value="FIFO">Valuasi: FIFO</option>
+        <option value="AVERAGE">Valuasi: Rata-rata (Average)</option>
+      </select>
+      <a id="btn-export-pdf" href="#" target="_blank" class="btn btn-danger btn-sm">Ekspor PDF</a>
+      <a id="btn-export-xlsx" href="#" class="btn btn-success btn-sm">Ekspor Excel (.xlsx)</a>
+    </div>
+  </div>
+  <div class="card-body">
+    <div class="kpi-grid" style="margin-bottom:14px;">
+      <div class="kpi-card">
+        <div class="kpi-label">Nilai Persediaan (FIFO)</div>
+        <div class="kpi-value" id="rep-val-fifo">-</div>
+      </div>
+      <div class="kpi-card accent-green">
+        <div class="kpi-label">Nilai Persediaan (Rata-rata)</div>
+        <div class="kpi-value" id="rep-val-avg">-</div>
+      </div>
+      <div class="kpi-card accent-amber">
+        <div class="kpi-label">Selisih Valuasi (FIFO - Avg)</div>
+        <div class="kpi-value" id="rep-val-diff">-</div>
+      </div>
+    </div>
+
+    <h3 id="rep-title" style="font-size:15px;margin:0 0 12px;color:var(--ptm-navy);">Memuat laporan...</h3>
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead id="rep-thead"></thead>
+        <tbody id="rep-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/reports_page.js"></script>
+{% endblock %}
